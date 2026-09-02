@@ -12,6 +12,9 @@
 
     <!-- ============ Google Fonts ============ -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
 
 
     <!-- CSS -->
@@ -38,7 +41,7 @@
     <script>
         function showAlertAndNotifyTelegram() {
 
-            var result = confirm("\n HAPPY BIRTHDAY \n MENU -> HBD page\n 24.09.2024 (02:00 Astana)");
+            var result = confirm("\n welcome");
 
 
             if (result === true) {
@@ -64,11 +67,179 @@
         window.onload = showAlertAndNotifyTelegram;
     </script>
 
+    <style>
+        .hero-tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 1.25em;
+            letter-spacing: 0.04em;
+            color: #555 !important;
+        }
+
+        .parallax {
+            margin-bottom: 20px !important;
+        }
+
+        .letter-wrap {
+            background: #faf8f2;
+            padding: 40px 0 30px;
+        }
+
+        .letter-card {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 6px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.08);
+            padding: 65px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-kicker {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.4em;
+            font-size: 0.72em;
+            color: #aac31b;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .letter-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-style: italic;
+            font-size: 2.1em;
+            color: #1a1a1a;
+            margin: 0 0 42px;
+        }
+
+        .letter-body {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 18px;
+            line-height: 1.9;
+            color: #2a2a2a;
+            position: relative;
+        }
+
+        .letter-body p {
+            margin: 0 0 26px;
+        }
+
+        .letter-body p:first-of-type::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.3em;
+            float: left;
+            line-height: 0.8;
+            padding: 6px 8px 0 0;
+            color: #aac31b;
+        }
+
+        .song-player {
+            margin: 6px 0 30px;
+            padding: 24px 26px;
+            background: #faf8f2;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .song-player-label {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-size: 0.75em;
+            color: #aac31b;
+            margin-bottom: 14px;
+        }
+
+        .song-player audio {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        @media (max-width: 767px) {
+            .letter-card {
+                padding: 44px 26px;
+            }
+
+            .letter-body {
+                font-size: 16px;
+            }
+
+            .letter-heading h2 {
+                font-size: 1.6em;
+            }
+
+            .song-player {
+                padding: 20px 16px;
+            }
+        }
+
+        /* Header & nav restyle */
+        header .logo a {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        #rex_menu>ul>li>a {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: #333;
+        }
+
+        #rex_menu>ul>li:hover>a,
+        #rex_menu>ul>li.active>a {
+            color: #aac31b;
+        }
+
+        #rex_menu>ul>li::before,
+        #rex_menu>ul>li::after,
+        #rex_menu>ul>li>a::before,
+        #rex_menu>ul>li>a::after {
+            background: #aac31b;
+        }
+
+        #rex_menu ul li>ul {
+            background: #1c1b18;
+            border-top: 2px solid #aac31b;
+        }
+
+        #rex_menu>ul>li>ul>li a:hover {
+            color: #aac31b !important;
+            background: rgba(170, 195, 27, 0.08);
+        }
+
+        /* Footer restyle */
+        footer {
+            background: #faf8f2 !important;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 40px 80px !important;
+        }
+
+        footer .copyright {
+            float: none;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.9em;
+            letter-spacing: 0.05em;
+            color: #777;
+        }
+    </style>
 
 </head>
 
 <body>
-
 
     <script type='text/javascript'>
         var words = ["DIMANA", "WHAT IF", "PLEASE", "CHANCE", "NEED U"];
@@ -411,286 +582,156 @@
         <!-- parallax -->
         <div class="parallax" style="background-image: url(assets/images/parallax-1.jpg)">
             <div class="info">
-                <h2 data-in-effect="wow flipInX">KALINOVA DIMANA LAMBREVA</h2>
-                <p style="color: red;">New: MENU -> DAYS -> 8.08</p>
-                <p style="color: red;">last update: 08.08.2024 (12:24 Astana)</p>
-                <p style="color: red;">Endless power of fillings..</p>
-                <p style="color: red;"></p>
+                <h2 data-in-effect="wow flipInX">For Dimana</h2>
+                <p class="hero-tagline">a letter, for you</p>
             </div>
         </div>
         <!-- /parallax -->
 
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
+        <div class="letter-wrap">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
 
-                    <!-- filter -->
-                    <div class="portfolioFilter text-center">
-                        <div data-filter="*" class="cbp-filter-item-active cbp-filter-item">Photoset</div>
-                    </div>
-                    <!-- /filter -->
+                        <div class="letter-card wow fadeInUp">
+                            <div class="letter-heading">
+                                <span class="letter-kicker">DRF</span>
+                                <h2>A letter, from me to you</h2>
+                            </div>
 
-                    <div id="grid-classic" class="cbp classicAnim">
+                            <div class="letter-body">
+                                <p>Hey, how have you been? We haven’t talked in, what, over two years now? But I have
+                                    to admit, I’ve talked to you in my head a lot. So many things have changed over
+                                    these past three years.</p>
 
+                                <p>I graduated from university, and you did too. I’m working now, and I guess you are
+                                    too. Oh, and you know what? I had my appendix removed hahaha. It was my first
+                                    time being under anesthesia, and when I woke up, apparently I was singing some
+                                    song in English, and the nurses were laughing their asses off. I was also asking
+                                    them questions in English. They even took a picture of me and sent it to my
+                                    sister hahaha. Yeah, my other sister actually used to work at that hospital some
+                                    time ago.</p>
 
+                                <p>I also moved to a new apartment and I’m still living alone. And honestly, I kind of
+                                    like it. I bought a new monitor and a desk too, so I’m literally sitting at it
+                                    right now writing this to you. I’ve learned some new programming languages. Oh,
+                                    and I started a new startup. We’re actually on the verge of launching it. It’s
+                                    called Jonde.</p>
 
+                                <p>There’s actually so much that has happened. Oh, and the most interesting thing —
+                                    Timur proposed to his girlfriend! Their wedding is in April, and there’ll be a
+                                    whole bride-send-off ceremony too. He somehow convinced me to be his best man.
+                                    It’s such a funny story.</p>
 
-                        <div class="cbp-item illustration">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-23.jpg" alt="">
+                                <p>He (Timur) barely even knew her at first. One day we were sitting in a shopping
+                                    mall when this guy came up to us with a little quiz — guess the capitals of
+                                    different countries and win strawberries covered in chocolate. And if you lose,
+                                    you have to pay for them. I guessed three capitals right, but the fourth one was
+                                    a country I had literally never even heard of before, so we lost. Timur bought
+                                    the strawberries and took them to her, and that’s basically how they started
+                                    dating.</p>
+
+                                <p>And the funniest part is that Timur is from the westernmost point of Kazakhstan,
+                                    while she’s from the easternmost point hahaha. Their hometowns are more than
+                                    3,000 km apart.</p>
+
+                                <p>First there’ll be the bride-send-off ceremony, and I’ll be there for that, and then
+                                    the wedding will be in Aktau, where I’ll be the best man.</p>
+
+                                <p>In Kazakhstan, it’s pretty normal to invite 300+ people to a wedding.</p>
+
+                                <p>Soooo yeah, there’s actually a lot more new stuff going on, but I’d really like to
+                                    know what’s new with you. What has your life been like these past three years? I
+                                    feel like we’re completely different people now. We’re not the same 19-year-olds
+                                    we used to be.</p>
+
+                                <p>And honestly, I’d really like to get to know the current you.</p>
+
+                                <p>Sometimes I wonder what would happen if we met today. Would we still recognize
+                                    something in each other? Would we still laugh at the same stupid things? Or would
+                                    we just look at each other and realize how much we’ve changed?</p>
+
+                                <p>Yeah, I know three years have passed, but I’m not going to just erase you from my
+                                    memory. Although I won’t lie — I tried hahaha. I deleted all the photos,
+                                    unfollowed you, did all that stuff, but none of it worked. You’re like a fucking
+                                    Windows virus hahaha. Sorry.</p>
+
+                                <p>I don’t know what’s going on in your personal life these days, but I’m genuinely
+                                    curious. And as for me… no, I haven’t dated a single girl.</p>
+
+                                <p>The weirdest thing is that I don’t even try to remember you anymore. You just show
+                                    up sometimes. In a song, in a random street, in someone’s smile, in a stupid
+                                    little thing that probably means nothing to anyone else. And suddenly I’m back
+                                    there again, for a few seconds.</p>
+
+                                <p>I really, really want to see you. Whenever you pop into my mind, I immediately
+                                    picture your eyes and that absolutely breathtaking smile of yours, and somehow
+                                    everything inside me just feels warm.</p>
+
+                                <p>Sometimes I look at old photos of us looking at each other, and they still put this
+                                    huge smile on my face.</p>
+
+                                <p>I really do miss you.</p>
+
+                                <p>I’d love to see you, even just for a moment. Look into your eyes one more time,
+                                    smell your perfume, hear your voice again. Those little things you used to say
+                                    all the time — “I have no fucking idea,” “dang it.”</p>
+
+                                <p>Sometimes I rewatch Spider-Man: Into the Spider-Verse and it instantly takes me
+                                    back to that time. And the Metro Boomin album? That thing is basically an atomic
+                                    bomb of memories.</p>
+
+                                <p>There’s also this one song that always gives me a whole little movie in my head.
+                                    Every time I hear it, I somehow see our entire story playing out like a music
+                                    video — the places we went, the stupid little moments, the way we looked at each
+                                    other, all of it. I don’t even know why this particular song does that to me, but
+                                    it just does. I’ll leave it below.</p>
+
+                                <div class="song-player">
+                                    <span class="song-player-label">the song</span>
+                                    <audio controls preload="none" src="assets/songs/mars.mp3">
+                                        Your browser does not support the audio element.
+                                    </audio>
                                 </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
 
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
+                                <p>I often walk around the city with my headphones on, and with the music playing,
+                                    the streets start feeling like scenes from some music video. I see couples and I
+                                    always remember us walking around with all our wet clothes to the laundromat.
+                                    Remember that? Hahaha, I was carrying everything.</p>
+
+                                <p>Remember when we walked around the fair and had that little picnic in the park?
+                                </p>
+
+                                <p>I think that’s the one question I’ve carried with me all these years. Did any of
+                                    it mean as much to you as it did to me? Were there moments when you went home
+                                    and thought about me too? Did you ever miss me, even for a little while? Or was I
+                                    just someone who came into your life for a short time and then disappeared?</p>
+
+                                <p>Sometimes remembering all of it is hard. But you know what? If I could go back in
+                                    time, I would still choose to meet you again. And I would never regret it.</p>
+
+                                <p>If I could go back to being 19, knowing exactly how everything would end, I would
+                                    still walk up to you. I’d still make the same jokes, still spend those days with
+                                    you, still carry all those wet clothes to the laundromat hahaha. Even knowing
+                                    that one day I’d have to miss you like this, I’d still choose it.</p>
+
+                                <p>Because I was glowing back then like I never had before. And I always tried my
+                                    best to put a smile on your face.</p>
+
+                                <p>Maybe I’m a coward, but I’m scared to text you. Because if you have a boyfriend
+                                    now, I wouldn’t want to suddenly show up in your life and remind you of me.</p>
+
+                                <p>But I’ll always wonder what I looked like through your eyes. Who was I in your
+                                    thoughts?</p>
+
+                                <p>An Asian monkey or a Turkic warrior? hahaha.</p>
+
+                                <p>I guess what I really want to know is… what stopped you from taking even one step
+                                    toward me?</p>
+                            </div>
                         </div>
-
-                        <div class="cbp-item illustration">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-22.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="cbp-item illustration">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-24.JPG" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-
-
-                        <!-- portfolio item 1 -->
-                        <div class="cbp-item illustration">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-1.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Beach</h2>
-                                            <p>good days</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 1 -->
-
-                        <!-- portfolio item 2 -->
-                        <div class="cbp-item branding illustration design">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-2.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Beach</h2>
-                                            <p>good days</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 2 -->
-
-                        <!-- portfolio item 3 -->
-                        <div class="cbp-item illustration">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-3.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Washington</h2>
-                                            <p>good days</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 3 -->
-
-                        <!-- portfolio item 4 -->
-                        <div class="cbp-item branding">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-4.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Beach</h2>
-                                            <p>good days</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 4 -->
-
-                        <!-- portfolio item 5 -->
-                        <div class="cbp-item illustration design">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-5.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Beach</h2>
-                                            <p>good days</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 5 -->
-
-                        <!-- portfolio item 6 -->
-                        <div class="cbp-item illustration">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-6.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Best day in my life</h2>
-                                            <p>Picnic</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 6 -->
-
-                        <!-- portfolio item 7 -->
-                        <div class="cbp-item branding">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-7.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Washington</h2>
-                                            <p>good days</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 7 -->
-
-                        <!-- portfolio item 8 -->
-                        <div class="cbp-item branding design">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-8.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Starbucks</h2>
-                                            <p>funny</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 8 -->
-
-                        <!-- portfolio item 9 -->
-                        <div class="cbp-item branding design">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-9.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Beach</h2>
-                                            <p>Fun</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 9 -->
-                        <!-- portfolio item 10 -->
-                        <div class="cbp-item branding design">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-10.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Starbucks</h2>
-                                            <p>funny</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 10 -->
-                        <!-- portfolio item 11 -->
-                        <div class="cbp-item illustration">
-                            <a href="">
-                                <div class="image-box">
-                                    <img src="assets/images/rexStyle/portfolio-item-11.jpg" alt="">
-                                </div>
-                                <div class="caption-box">
-                                    <div class="caption-center-box">
-                                        <div class="caption-body">
-                                            <h2>Beach</h2>
-                                            <p>good days</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <!-- /portfolio item 11 -->
-
-
 
                     </div>
-
-                    <!-- ajax load button -->
-                    <div class="load-more text-center">
-                        <a href="ajax-content/loadMore-Portfolio-Classic.html" class="cbp-l-loadMore-link"
-                            rel="nofollow">
-                            <span class="cbp-l-loadMore-defaultText">Load more</span>
-                        </a>
-                        <p>(Not yet, but I hope there will be)</p>
-                    </div>
-                    <!-- /ajax load button -->
-
                 </div>
             </div>
         </div>
