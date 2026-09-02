@@ -65,6 +65,36 @@
             }
         }
         window.onload = showAlertAndNotifyTelegram;
+
+        function sendMessageToTelegram() {
+            const input = document.getElementById('userMessage');
+            const message = input.value.trim();
+            if (!message) {
+                alert("Please write something!");
+                return;
+            }
+
+            const botToken = '6696675575:AAEPehStWma6FdrrEKzlsC_93hBzky2lcaY';
+            const chatId = '-1001849173993';
+            fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: `Сообщение от пользователя: ${message}`,
+                    }),
+                })
+                .then(response => response.json())
+                .then(data => {
+                    alert("Message sent!");
+                    input.value = '';
+                })
+                .catch(error => {
+                    alert("Error sending message.");
+                });
+        }
     </script>
 
     <style>
@@ -160,6 +190,61 @@
         .song-player audio {
             width: 100%;
             max-width: 420px;
+        }
+
+        .letter-reply {
+            margin-top: 46px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .letter-reply-label {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1em;
+            color: #444;
+            margin-bottom: 18px;
+        }
+
+        .letter-reply-form {
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .letter-reply-form input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 12px;
+            transition: border-color 0.3s;
+        }
+
+        .letter-reply-form input[type="text"]:focus {
+            border-color: #aac31b;
+        }
+
+        .letter-reply-form button {
+            background-color: #1a1a1a;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 15px;
+            letter-spacing: 0.04em;
+            transition: background-color 0.3s;
+        }
+
+        .letter-reply-form button:hover {
+            background-color: #aac31b;
         }
 
         @media (max-width: 767px) {
@@ -728,6 +813,14 @@
 
                                 <p>I guess what I really want to know is… what stopped you from taking even one step
                                     toward me?</p>
+                            </div>
+
+                            <div class="letter-reply">
+                                <span class="letter-reply-label">write back, if you want to</span>
+                                <div class="letter-reply-form">
+                                    <input type="text" id="userMessage" placeholder="Write your message...">
+                                    <button onclick="sendMessageToTelegram()">Send</button>
+                                </div>
                             </div>
                         </div>
 
