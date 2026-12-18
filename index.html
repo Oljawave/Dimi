@@ -1,926 +1,154 @@
-<!DOCTYPE HTML>
-<html lang="en" class="no-js">
+<!DOCTYPE html>
+<html lang="en" id="top">
 
 <head>
-
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="This website made for Dimana only">
-
+    <meta name="theme-color" content="#cbcbcb">
     <title>KDL</title>
-
-    <!-- ============ Google Fonts ============ -->
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
-        rel="stylesheet">
-
-
-    <!-- CSS -->
-    <!-- Flexslider -->
-    <link rel="stylesheet" type="text/css" href="assets/css/plugins/flexslider.css">
-    <!-- Font-Awesome 6 PRO-->
-    <link rel="stylesheet" href="assets/fonts/all.min.css" />
-    <!-- LightCase -->
-    <link rel="stylesheet" type="text/css" href="assets/css/plugins/lightcase.css">
-    <!-- SlickNav -->
-    <link rel="stylesheet" type="text/css" href="assets/css/plugins/slicknav.min.css">
-    <!-- Animate -->
-    <link rel="stylesheet" type="text/css" href="assets/css/plugins/animate.min.css">
-    <!-- Bootstrap 5 -->
-    <link rel="stylesheet" type="text/css" href="assets/css/plugins/bootstrap.min.css">
-    <!-- Cube Portfolio -->
-    <link rel="stylesheet" type="text/css" href="assets/css/plugins/cubeportfolio.min.css">
-    <!-- Custom styles CSS -->
-    <link rel="stylesheet" type="text/css" href="assets/css/main.css">
-    <!-- Favicon -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Literata:opsz,wght@7..72,400&display=swap">
+    <link rel="stylesheet" href="assets/css/drf.css">
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
 
-
     <script>
-        function showAlertAndNotifyTelegram() {
+        const botToken = '2015683896:AAHB1Hgf01YDA_0ZaG6jbG2OM0l4qkRMBQQ';
+        const chatId = '-1001849173993';
 
-            var result = confirm("\n welcome");
-
-
-            if (result === true) {
-                const botToken = '6696675575:AAEPehStWma6FdrrEKzlsC_93hBzky2lcaY';
-                const chatId = '-1001849173993';
-                fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            chat_id: chatId,
-                            text: 'Кто-то зашел на сайт',
-                        }),
-                    })
-                    .then(response => response.json())
-                    .then(data => {})
-                    .catch(error => {
-
-                    });
-            }
+        function notifyTelegram(text) {
+            return fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: text,
+                    }),
+                    keepalive: true,
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.ok) throw new Error(data.description);
+                });
         }
-        window.onload = showAlertAndNotifyTelegram;
 
-        function sendMessageToTelegram() {
+        function sendMessageToTelegram(event) {
+            event.preventDefault();
             const input = document.getElementById('userMessage');
+            const button = document.getElementById('sendButton');
+            const status = document.getElementById('sendStatus');
             const message = input.value.trim();
             if (!message) {
-                alert("Please write something!");
+                status.textContent = 'Write something first.';
+                input.focus();
                 return;
             }
 
-            const botToken = '6696675575:AAEPehStWma6FdrrEKzlsC_93hBzky2lcaY';
-            const chatId = '-1001849173993';
-            fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        chat_id: chatId,
-                        text: `Сообщение от пользователя: ${message}`,
-                    }),
-                })
-                .then(response => response.json())
-                .then(data => {
-                    alert("Message sent!");
+            button.disabled = true;
+            status.textContent = 'Sending...';
+            notifyTelegram(`Сообщение от пользователя: ${message}`)
+                .then(() => {
+                    status.textContent = 'Sent.';
                     input.value = '';
                 })
-                .catch(error => {
-                    alert("Error sending message.");
+                .catch(() => {
+                    status.textContent = 'Not sent. Check the connection and try again.';
+                })
+                .finally(() => {
+                    button.disabled = false;
                 });
         }
     </script>
-
-    <style>
-        .hero-tagline {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-weight: 500;
-            font-size: 1.25em;
-            letter-spacing: 0.04em;
-            color: #555 !important;
-        }
-
-        .parallax {
-            margin-bottom: 20px !important;
-        }
-
-        .letter-wrap {
-            background: #faf8f2;
-            padding: 40px 0 30px;
-        }
-
-        .letter-card {
-            max-width: 760px;
-            margin: 0 auto;
-            background: #fff;
-            border-radius: 6px;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.08);
-            padding: 65px 60px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .letter-kicker {
-            display: block;
-            font-family: 'Playfair Display', serif;
-            letter-spacing: 0.4em;
-            font-size: 0.72em;
-            color: #aac31b;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .letter-heading h2 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            font-style: italic;
-            font-size: 2.1em;
-            color: #1a1a1a;
-            margin: 0 0 42px;
-        }
-
-        .letter-body {
-            font-family: 'Lora', Georgia, serif;
-            font-size: 18px;
-            line-height: 1.9;
-            color: #2a2a2a;
-            position: relative;
-        }
-
-        .letter-body p {
-            margin: 0 0 26px;
-        }
-
-        .letter-body p:first-of-type::first-letter {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.3em;
-            float: left;
-            line-height: 0.8;
-            padding: 6px 8px 0 0;
-            color: #aac31b;
-        }
-
-        .song-player {
-            margin: 6px 0 30px;
-            padding: 24px 26px;
-            background: #faf8f2;
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .song-player-label {
-            display: block;
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            font-size: 0.75em;
-            color: #aac31b;
-            margin-bottom: 14px;
-        }
-
-        .song-player audio {
-            width: 100%;
-            max-width: 420px;
-        }
-
-        .letter-reply {
-            margin-top: 46px;
-            padding-top: 40px;
-            border-top: 1px solid rgba(0, 0, 0, 0.08);
-            text-align: center;
-        }
-
-        .letter-reply-label {
-            display: block;
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 1.1em;
-            color: #444;
-            margin-bottom: 18px;
-        }
-
-        .letter-reply-form {
-            max-width: 420px;
-            margin: 0 auto;
-        }
-
-        .letter-reply-form input[type="text"] {
-            width: 100%;
-            padding: 14px 16px;
-            font-family: 'Lora', Georgia, serif;
-            font-size: 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            outline: none;
-            margin-bottom: 12px;
-            transition: border-color 0.3s;
-        }
-
-        .letter-reply-form input[type="text"]:focus {
-            border-color: #aac31b;
-        }
-
-        .letter-reply-form button {
-            background-color: #1a1a1a;
-            color: #fff;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 15px;
-            letter-spacing: 0.04em;
-            transition: background-color 0.3s;
-        }
-
-        .letter-reply-form button:hover {
-            background-color: #aac31b;
-        }
-
-        @media (max-width: 767px) {
-            .letter-card {
-                padding: 44px 26px;
-            }
-
-            .letter-body {
-                font-size: 16px;
-            }
-
-            .letter-heading h2 {
-                font-size: 1.6em;
-            }
-
-            .song-player {
-                padding: 20px 16px;
-            }
-        }
-
-        /* Header & nav restyle */
-        header .logo a {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-        }
-
-        #rex_menu>ul>li>a {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            color: #333;
-        }
-
-        #rex_menu>ul>li:hover>a,
-        #rex_menu>ul>li.active>a {
-            color: #aac31b;
-        }
-
-        #rex_menu>ul>li::before,
-        #rex_menu>ul>li::after,
-        #rex_menu>ul>li>a::before,
-        #rex_menu>ul>li>a::after {
-            background: #aac31b;
-        }
-
-        #rex_menu ul li>ul {
-            background: #1c1b18;
-            border-top: 2px solid #aac31b;
-        }
-
-        #rex_menu>ul>li>ul>li a:hover {
-            color: #aac31b !important;
-            background: rgba(170, 195, 27, 0.08);
-        }
-
-        /* Footer restyle */
-        footer {
-            background: #faf8f2 !important;
-            border-top: 1px solid rgba(0, 0, 0, 0.06);
-            padding: 40px 80px !important;
-        }
-
-        footer .copyright {
-            float: none;
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 0.9em;
-            letter-spacing: 0.05em;
-            color: #777;
-        }
-    </style>
-
 </head>
 
 <body>
-
-    <script type='text/javascript'>
-        var words = ["DIMANA", "WHAT IF", "PLEASE", "CHANCE", "NEED U"];
-    </script>
-
-    <!-- LOADER TEMPLATE -->
-    <div class="page-loader">
-        <div class="text-loader">
-            <div class="right">
-                <h4 class="randoms"></h4>
-                <h1 class="randoms"></h1>
-                <h4 class="randoms"></h4>
-            </div>
-            <div class="left">
-                <h4 class="randoms"></h4>
-                <h1 class="randoms"></h1>
-                <h4 class="randoms"></h4>
-            </div>
-        </div>
-    </div>
-    <!-- /LOADER TEMPLATE -->
-
-    <!-- ADD THIS CLASS IF YOU WANT STICKY class="sticky"-->
-    <header>
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-
-                    <!-- logo -->
-                    <div class="logo"><a href="index.html">drf</a></div>
-                    <!-- /logo -->
-
-                    <!-- navigation -->
-                    <nav>
-
-                        <div id="rex_menu">
-                            <ul>
-                                <li class="has-sub active">
-                                    <a href="#">
-                                        <span>Home</span>
-                                    </a>
-                                </li>
-
-                                <li class="has-sub">
-                                    <a href="#">
-                                        <span>First updates</span>
-                                    </a>
-                                    <ul>
-
-                                        <li class="has-sub">
-                                            <a href="disclaimer.html">
-                                                <span>Foreword</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="about.html">
-                                                <span>About Dimana</span>
-                                            </a>
-                                        </li>
-                                        <li class="has-sub">
-                                            <a href="olzhas.html">
-                                                <span>About Olzhas</span>
-                                            </a>
-                                        </li>
-                                        <li class="has-sub">
-                                            <a href="places.html">
-                                                <span>Places</span>
-                                            </a>
-                                        </li>
-                                        <li class="has-sub">
-                                            <a href="desire.html">
-                                                <span>Desire</span>
-                                            </a>
-                                        </li>
-                                        <li class="has-sub">
-                                            <a href="music.html">
-                                                <span>Music</span>
-                                            </a>
-                                        </li>
-
-                                    </ul>
-                                </li>
-                                <li class="has-sub">
-                                    <a href="#">
-                                        <span>Second updates</span>
-                                    </a>
-                                    <ul>
-
-                                        <li class="has-sub">
-                                            <a href="#">
-                                                <span>Other</span>
-                                            </a>
-                                            <ul>
-                                                <li>
-                                                    <a href="story.html">
-                                                        <span style="color: #fff;">Story</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="songs.html">
-                                                        <span style="color: #fff;">Something</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="additional.html">
-                                                        <span style="color: #fff;">Direction</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="dreams.html">
-                                                        <span style="color: #fff;">Savior</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="memory.html">
-                                                        <span style="color: #fff;">Moments</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="helpers.html">
-                                                        <span style="color: #fff;">Helpers</span>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li class="has-sub">
-                                            <a href="#">
-                                                <span>Attachments</span>
-                                            </a>
-                                            <ul>
-                                                <li>
-                                                    <a href="kakvo.html">
-                                                        <span>Notebook</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="poezia.html">
-                                                        <span>Poezia</span>
-                                                    </a>
-                                                </li>
-                                                <li class="has-sub">
-                                                    <a href="habit.html">
-                                                        <span>Habit</span>
-                                                    </a>
-                                                </li>
-                                                <li class="has-sub">
-                                                    <a href="monologue.html">
-                                                        <span>Monologue</span>
-                                                    </a>
-                                                </li>
-                                                <li class="has-sub">
-                                                    <a href="excerpt.html">
-                                                        <span>Excerpt</span>
-                                                    </a>
-                                                </li>
-                                                <li class="has-sub">
-                                                    <a href="what.html">
-                                                        <span>What?</span>
-                                                    </a>
-                                                </li>
-                                                <li class="has-sub">
-                                                    <a href="coincidence.html">
-                                                        <span>coincidence?</span>
-                                                    </a>
-                                                </li>
-
-                                            </ul>
-                                        </li>
-
-                                        <li class="has-sub">
-                                            <a href="#">
-                                                <span>Notes</span>
-                                            </a>
-                                            <ul>
-                                                <li>
-                                                    <a href="video.html">
-                                                        <span>Video</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="scenario.html">
-                                                        <span>Scenario</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="notes.html">
-                                                        <span>Notes</span>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </li>
-
-                                        <li class="has-sub">
-                                            <a href="thoughts.html">
-                                                <span>Thoughts</span>
-                                            </a>
-                                        </li>
-                                        <li class="has-sub">
-                                            <a href="letter.html">
-                                                <span>Letter</span>
-                                            </a>
-                                        </li>
-                                        <li class="has-sub">
-                                            <a href="month.html">
-                                                <span>Month</span>
-                                            </a>
-                                        </li>
-                                        <li class="has-sub">
-                                            <a href="dream.html">
-                                                <span>Once</span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-
-                                <li class="has-sub">
-                                    <a href="#">
-                                        <span>Days</span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a href="winter.html">
-                                                <span style="color: #fff;">29.02</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="nauryz.html">
-                                                <span style="color: #fff;">01.03</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="uni.html">
-                                                <span style="color: #fff;">05.03</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="rus.html">
-                                                <span style="color: #fff;">11.03</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="ethno.html">
-                                                <span style="color: #fff;">19.03</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="holiday.html">
-                                                <span style="color: #fff;">22.03</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="today.html">
-                                                <span style="color: #fff;">25.03</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="ramadan.html">
-                                                <span style="color: #fff;">10.04</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="astana.html">
-                                                <span style="color: #fff;">09.05</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="escape.html">
-                                                <span style="color: #fff;">11.05</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="one.html">
-                                                <span style="color: #dfea48;">05.06(Special)</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="diploma.html">
-                                                <span style="color: #fff;">10.06</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="usual.html">
-                                                <span style="color: #fff;">16.06</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="error.html">
-                                                <span style="color: #fff;">17.07</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="anotherone.html">
-                                                <span style="color: #fff;">24.07</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="pirozhok.html">
-                                                <span style="color: #fff;">08.08(new)</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="fact.html">
-                                                <span style="color: #fff;">17.08(new)</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="fact.html">
-                                                <span style="color: #fff;">28.08(scary)</span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-
-                                <li>
-                                    <a href="hbd.html">
-                                        <span style="color: #aac31b;">HBD</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                    </nav>
-                    <!-- /navigation -->
-
-
-                </div>
-            </div>
-        </div>
-    </header>
-
-
-
-
-
-    <!-- wrapper -->
-    <div id="wrapper">
-
-
-
-        <!-- parallax -->
-        <div class="parallax" style="background-image: url(assets/images/parallax-1.jpg)">
-            <div class="info">
-                <h2 data-in-effect="wow flipInX">For Dimana</h2>
-                <p class="hero-tagline">a letter, for you</p>
-            </div>
-        </div>
-        <!-- /parallax -->
-
-        <div class="letter-wrap">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-
-                        <div class="letter-card wow fadeInUp">
-                            <div class="letter-heading">
-                                <span class="letter-kicker">DRF</span>
-                                <h2>A letter, from me to you</h2>
-                            </div>
-
-                            <div class="letter-body">
-                                <p>Hey, how have you been? We haven’t talked in, what, over two years now? But I have
-                                    to admit, I’ve talked to you in my head a lot. So many things have changed over
-                                    these past three years.</p>
-
-                                <p>I graduated from university, and you did too. I’m working now, and I guess you are
-                                    too. Oh, and you know what? I had my appendix removed hahaha. It was my first
-                                    time being under anesthesia, and when I woke up, apparently I was singing some
-                                    song in English, and the nurses were laughing their asses off. I was also asking
-                                    them questions in English. They even took a picture of me and sent it to my
-                                    sister hahaha. Yeah, my other sister actually used to work at that hospital some
-                                    time ago.</p>
-
-                                <p>I also moved to a new apartment and I’m still living alone. And honestly, I kind of
-                                    like it. I bought a new monitor and a desk too, so I’m literally sitting at it
-                                    right now writing this to you. I’ve learned some new programming languages. Oh,
-                                    and I started a new startup. We’re actually on the verge of launching it. It’s
-                                    called Jonde.</p>
-
-                                <p>There’s actually so much that has happened. Oh, and the most interesting thing —
-                                    Timur proposed to his girlfriend! Their wedding is in April, and there’ll be a
-                                    whole bride-send-off ceremony too. He somehow convinced me to be his best man.
-                                    It’s such a funny story.</p>
-
-                                <p>He (Timur) barely even knew her at first. One day we were sitting in a shopping
-                                    mall when this guy came up to us with a little quiz — guess the capitals of
-                                    different countries and win strawberries covered in chocolate. And if you lose,
-                                    you have to pay for them. I guessed three capitals right, but the fourth one was
-                                    a country I had literally never even heard of before, so we lost. Timur bought
-                                    the strawberries and took them to her, and that’s basically how they started
-                                    dating.</p>
-
-                                <p>And the funniest part is that Timur is from the westernmost point of Kazakhstan,
-                                    while she’s from the easternmost point hahaha. Their hometowns are more than
-                                    3,000 km apart.</p>
-
-                                <p>First there’ll be the bride-send-off ceremony, and I’ll be there for that, and then
-                                    the wedding will be in Aktau, where I’ll be the best man.</p>
-
-                                <p>In Kazakhstan, it’s pretty normal to invite 300+ people to a wedding.</p>
-
-                                <p>Soooo yeah, there’s actually a lot more new stuff going on, but I’d really like to
-                                    know what’s new with you. What has your life been like these past three years? I
-                                    feel like we’re completely different people now. We’re not the same 19-year-olds
-                                    we used to be.</p>
-
-                                <p>And honestly, I’d really like to get to know the current you.</p>
-
-                                <p>Sometimes I wonder what would happen if we met today. Would we still recognize
-                                    something in each other? Would we still laugh at the same stupid things? Or would
-                                    we just look at each other and realize how much we’ve changed?</p>
-
-                                <p>Yeah, I know three years have passed, but I’m not going to just erase you from my
-                                    memory. Although I won’t lie — I tried hahaha. I deleted all the photos,
-                                    unfollowed you, did all that stuff, but none of it worked. You’re like a fucking
-                                    Windows virus hahaha. Sorry.</p>
-
-                                <p>I don’t know what’s going on in your personal life these days, but I’m genuinely
-                                    curious. And as for me… no, I haven’t dated a single girl.</p>
-
-                                <p>The weirdest thing is that I don’t even try to remember you anymore. You just show
-                                    up sometimes. In a song, in a random street, in someone’s smile, in a stupid
-                                    little thing that probably means nothing to anyone else. And suddenly I’m back
-                                    there again, for a few seconds.</p>
-
-                                <p>I really, really want to see you. Whenever you pop into my mind, I immediately
-                                    picture your eyes and that absolutely breathtaking smile of yours, and somehow
-                                    everything inside me just feels warm.</p>
-
-                                <p>Sometimes I look at old photos of us looking at each other, and they still put this
-                                    huge smile on my face.</p>
-
-                                <p>I really do miss you.</p>
-
-                                <p>I’d love to see you, even just for a moment. Look into your eyes one more time,
-                                    smell your perfume, hear your voice again. Those little things you used to say
-                                    all the time — “I have no fucking idea,” “dang it.”</p>
-
-                                <p>Sometimes I rewatch Spider-Man: Into the Spider-Verse and it instantly takes me
-                                    back to that time. And the Metro Boomin album? That thing is basically an atomic
-                                    bomb of memories.</p>
-
-                                <p>There’s also this one song that always gives me a whole little movie in my head.
-                                    Every time I hear it, I somehow see our entire story playing out like a music
-                                    video — the places we went, the stupid little moments, the way we looked at each
-                                    other, all of it. I don’t even know why this particular song does that to me, but
-                                    it just does. I’ll leave it below.</p>
-
-                                <div class="song-player">
-                                    <span class="song-player-label">the song</span>
-                                    <audio controls preload="none" src="assets/songs/mars.mp3">
-                                        Your browser does not support the audio element.
-                                    </audio>
-                                </div>
-
-                                <p>I often walk around the city with my headphones on, and with the music playing,
-                                    the streets start feeling like scenes from some music video. I see couples and I
-                                    always remember us walking around with all our wet clothes to the laundromat.
-                                    Remember that? Hahaha, I was carrying everything.</p>
-
-                                <p>Remember when we walked around the fair and had that little picnic in the park?
-                                </p>
-
-                                <p>I think that’s the one question I’ve carried with me all these years. Did any of
-                                    it mean as much to you as it did to me? Were there moments when you went home
-                                    and thought about me too? Did you ever miss me, even for a little while? Or was I
-                                    just someone who came into your life for a short time and then disappeared?</p>
-
-                                <p>Sometimes remembering all of it is hard. But you know what? If I could go back in
-                                    time, I would still choose to meet you again. And I would never regret it.</p>
-
-                                <p>If I could go back to being 19, knowing exactly how everything would end, I would
-                                    still walk up to you. I’d still make the same jokes, still spend those days with
-                                    you, still carry all those wet clothes to the laundromat hahaha. Even knowing
-                                    that one day I’d have to miss you like this, I’d still choose it.</p>
-
-                                <p>Because I was glowing back then like I never had before. And I always tried my
-                                    best to put a smile on your face.</p>
-
-                                <p>Maybe I’m a coward, but I’m scared to text you. Because if you have a boyfriend
-                                    now, I wouldn’t want to suddenly show up in your life and remind you of me.</p>
-
-                                <p>But I’ll always wonder what I looked like through your eyes. Who was I in your
-                                    thoughts?</p>
-
-                                <p>An Asian monkey or a Turkic warrior? hahaha.</p>
-
-                                <p>I guess what I really want to know is… what stopped you from taking even one step
-                                    toward me?</p>
-                            </div>
-
-                            <div class="letter-reply">
-                                <span class="letter-reply-label">write back, if you want to</span>
-                                <div class="letter-reply-form">
-                                    <input type="text" id="userMessage" placeholder="Write your message...">
-                                    <button onclick="sendMessageToTelegram()">Send</button>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-    <!-- /wrapper -->
-
-    <!-- footer -->
-    <footer>
-
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-
-                    <!-- copyright -->
-                    <div class="copyright">
-                        © 2023 | Designed by Oljawave
-                    </div>
-                    <!-- /copyright -->
-
-                </div>
-            </div>
-        </div>
-
-    </footer>
-    <!-- /footer -->
-
-    <!-- Javascript files -->
-    <!-- jQuery -->
-    <script src="assets/js/plugins/jquery-1.12.4.min.js"></script>
-    <!-- Modernizr -->
-    <script src="assets/js/plugins/modernizr.js"></script>
-    <!-- jQuery.appear -->
-    <script src="assets/js/plugins/jquery.appear.js"></script>
-    <!-- Lettering -->
-    <script src="assets/js/plugins/lettering.js"></script>
-    <!-- Textillate -->
-    <script src="assets/js/plugins/textillate.js"></script>
-    <!-- Wow -->
-    <script src="assets/js/plugins/wow.js"></script>
-    <!-- Jarallax -->
-    <script src="assets/js/plugins/jarallax.js"></script>
-    <!-- Lightcase -->
-    <script src="assets/js/plugins/lightcase.js"></script>
-    <!-- Skills bar -->
-    <script src="assets/js/plugins/skills-bar.js"></script>
-    <!-- Slick Nav -->
-    <script src="assets/js/plugins/slick-nav.js"></script>
-    <!-- Flex Slider -->
-    <script src="assets/js/plugins/flexslider.js"></script>
-    <!-- Images Loaded -->
-    <script src="assets/js/plugins/images-loaded.js"></script>
-    <!-- Isotope -->
-    <script src="assets/js/plugins/isotope.js"></script>
-    <!-- Sticky Plugin -->
-    <script src="assets/js/plugins/jquery.sticky.js"></script>
-    <!-- Cube Portfolio -->
-    <script src="assets/js/plugins/jquery.cubeportfolio.min.js"></script>
-    <!-- Google map -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAV1KS10sb3O462XosfZTKohHJwi6C0joo"></script>
-    <!-- Custom -->
-    <script src="assets/js/main.js"></script>
-
+    <dialog class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+        <h2 id="welcomeTitle">Welcome</h2>
+        <p>WOW, let’s see the new design</p>
+        <button type="button" id="welcomeOk">OK</button>
+    </dialog>
     <script>
-        // Замените 'YOUR_BOT_TOKEN' и 'YOUR_CHAT_ID' на реальные значения
-        const botToken = 'YOUR_BOT_TOKEN';
-        const chatId = 'YOUR_CHAT_ID';
-
-        document.getElementById('closeButton').addEventListener('click', () => {
-            // Создаем запрос к API Telegram
-            fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        chat_id: chatId,
-                        text: 'Кто-то нажал кнопку "Закрыть" на веб-странице!',
-                    }),
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.ok) {
-                        alert('Уведомление отправлено в Telegram!');
-                    } else {
-                        alert('Произошла ошибка при отправке уведомления.');
-                    }
-                })
-                .catch(error => {
-                    console.error('Произошла ошибка:', error);
-                    alert('Произошла ошибка при отправке уведомления.');
-                });
-        });
+        (function () {
+            const welcome = document.getElementById('welcome');
+            const stay = event => event.preventDefault();
+            const noEscape = event => { if (event.key === 'Escape') event.preventDefault(); };
+            welcome.addEventListener('cancel', stay);
+            document.addEventListener('keydown', noEscape);
+            welcome.showModal();
+            document.documentElement.style.overflow = 'hidden';
+            document.getElementById('welcomeOk').addEventListener('click', () => {
+                notifyTelegram('Кто-то зашел на сайт').catch(() => {});
+                document.removeEventListener('keydown', noEscape);
+                document.documentElement.style.overflow = '';
+                welcome.close();
+            });
+        })();
     </script>
 
+    <header data-top></header>
 
+    <main>
+        <section class="hero">
+            <div data-dragonfly></div>
+            <div>
+                <h1>For Dimana</h1>
+                <p class="hero-sub">a letter, for you</p>
+                <ul data-years aria-label="Birthdays"></ul>
+            </div>
+        </section>
+
+        <article class="letter">
+            <h2>A letter, from me to you</h2>
+            <p>Hey, how have you been? We haven’t talked in, what, over two years now? But I have to admit, I’ve talked to you in my head a lot. So many things have changed over these past three years.</p>
+            <p>I graduated from university, and you did too. I’m working now, and I guess you are too. Oh, and you know what? I had my appendix removed hahaha. It was my first time being under anesthesia, and when I woke up, apparently I was singing some song in English, and the nurses were laughing their asses off. I was also asking them questions in English. They even took a picture of me and sent it to my sister hahaha. Yeah, my other sister actually used to work at that hospital some time ago.</p>
+            <p>I also moved to a new apartment and I’m still living alone. And honestly, I kind of like it. I bought a new monitor and a desk too, so I’m literally sitting at it right now writing this to you. I’ve learned some new programming languages. Oh, and I started a new startup. We’re actually on the verge of launching it. It’s called Jonde.</p>
+            <p>There’s actually so much that has happened. Oh, and the most interesting thing — Timur proposed to his girlfriend! Their wedding is in April, and there’ll be a whole bride-send-off ceremony too. He somehow convinced me to be his best man. It’s such a funny story.</p>
+            <p>He (Timur) barely even knew her at first. One day we were sitting in a shopping mall when this guy came up to us with a little quiz — guess the capitals of different countries and win strawberries covered in chocolate. And if you lose, you have to pay for them. I guessed three capitals right, but the fourth one was a country I had literally never even heard of before, so we lost. Timur bought the strawberries and took them to her, and that’s basically how they started dating.</p>
+            <p>And the funniest part is that Timur is from the westernmost point of Kazakhstan, while she’s from the easternmost point hahaha. Their hometowns are more than 3,000 km apart.</p>
+            <p>First there’ll be the bride-send-off ceremony, and I’ll be there for that, and then the wedding will be in Aktau, where I’ll be the best man.</p>
+            <p>In Kazakhstan, it’s pretty normal to invite 300+ people to a wedding.</p>
+            <p>Soooo yeah, there’s actually a lot more new stuff going on, but I’d really like to know what’s new with you. What has your life been like these past three years? I feel like we’re completely different people now. We’re not the same 19-year-olds we used to be.</p>
+            <p>And honestly, I’d really like to get to know the current you.</p>
+            <p>Sometimes I wonder what would happen if we met today. Would we still recognize something in each other? Would we still laugh at the same stupid things? Or would we just look at each other and realize how much we’ve changed?</p>
+            <p>Yeah, I know three years have passed, but I’m not going to just erase you from my memory. Although I won’t lie — I tried hahaha. I deleted all the photos, unfollowed you, did all that stuff, but none of it worked. You’re like a fucking Windows virus hahaha. Sorry.</p>
+            <p>I don’t know what’s going on in your personal life these days, but I’m genuinely curious. And as for me… no, I haven’t dated a single girl.</p>
+            <p>The weirdest thing is that I don’t even try to remember you anymore. You just show up sometimes. In a song, in a random street, in someone’s smile, in a stupid little thing that probably means nothing to anyone else. And suddenly I’m back there again, for a few seconds.</p>
+            <p>I really, really want to see you. Whenever you pop into my mind, I immediately picture your eyes and that absolutely breathtaking smile of yours, and somehow everything inside me just feels warm.</p>
+            <p>Sometimes I look at old photos of us looking at each other, and they still put this huge smile on my face.</p>
+            <p>I really do miss you.</p>
+            <p>I’d love to see you, even just for a moment. Look into your eyes one more time, smell your perfume, hear your voice again. Those little things you used to say all the time — “I have no fucking idea,” “dang it.”</p>
+            <p>Sometimes I rewatch Spider-Man: Into the Spider-Verse and it instantly takes me back to that time. And the Metro Boomin album? That thing is basically an atomic bomb of memories.</p>
+            <p>There’s also this one song that always gives me a whole little movie in my head. Every time I hear it, I somehow see our entire story playing out like a music video — the places we went, the stupid little moments, the way we looked at each other, all of it. I don’t even know why this particular song does that to me, but it just does. I’ll leave it below.</p>
+            <div class="song">
+                <span id="song">The song</span>
+                <audio controls preload="none" src="assets/songs/mars.mp3" aria-labelledby="song"></audio>
+            </div>
+            <p>I often walk around the city with my headphones on, and with the music playing, the streets start feeling like scenes from some music video. I see couples and I always remember us walking around with all our wet clothes to the laundromat. Remember that? Hahaha, I was carrying everything.</p>
+            <p>Remember when we walked around the fair and had that little picnic in the park?</p>
+            <p>I think that’s the one question I’ve carried with me all these years. Did any of it mean as much to you as it did to me? Were there moments when you went home and thought about me too? Did you ever miss me, even for a little while? Or was I just someone who came into your life for a short time and then disappeared?</p>
+            <p>Sometimes remembering all of it is hard. But you know what? If I could go back in time, I would still choose to meet you again. And I would never regret it.</p>
+            <p>If I could go back to being 19, knowing exactly how everything would end, I would still walk up to you. I’d still make the same jokes, still spend those days with you, still carry all those wet clothes to the laundromat hahaha. Even knowing that one day I’d have to miss you like this, I’d still choose it.</p>
+            <p>Because I was glowing back then like I never had before. And I always tried my best to put a smile on your face.</p>
+            <p>Maybe I’m a coward, but I’m scared to text you. Because if you have a boyfriend now, I wouldn’t want to suddenly show up in your life and remind you of me.</p>
+            <p>But I’ll always wonder what I looked like through your eyes. Who was I in your thoughts?</p>
+            <p>An Asian monkey or a Turkic warrior? hahaha.</p>
+            <p>I guess what I really want to know is… what stopped you from taking even one step toward me?</p>
+
+            <form class="reply" onsubmit="sendMessageToTelegram(event)">
+                <label for="userMessage">Write back, if you want to</label>
+                <textarea id="userMessage" placeholder="Write your message..."></textarea>
+                <div class="reply-row">
+                    <button class="send" id="sendButton" type="submit">Send</button>
+                    <span id="sendStatus" role="status"></span>
+                </div>
+            </form>
+        </article>
+    </main>
+
+    <footer data-end></footer>
+    <script src="assets/js/drf.js"></script>
 </body>
 
 </html>
